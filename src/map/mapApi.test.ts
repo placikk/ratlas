@@ -28,11 +28,11 @@ test('błąd pobierania pinezek jest zgłaszany wyżej', async () => {
   await expect(fetchPins({ west: 0, south: 0, east: 1, north: 1 })).rejects.toThrow('offline')
 })
 
-test('czas zanikania pochodzi z konfiguracji, a przy błędzie wynosi 7 dni', async () => {
+test('czas zanikania pochodzi z konfiguracji, a przy błędzie wynosi 60 dni', async () => {
   mocks.maybeSingle.mockResolvedValueOnce({ data: { value: 5 }, error: null })
   expect(await fetchFadeDays()).toBe(5)
   mocks.maybeSingle.mockResolvedValueOnce({ data: null, error: new Error('x') })
-  expect(await fetchFadeDays()).toBe(7)
+  expect(await fetchFadeDays()).toBe(60)
 })
 
 test.each([
