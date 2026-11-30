@@ -46,7 +46,7 @@ begin
     'sightings-private', '5555/s.jpg', '5555555555555555', 'fake', (select value from v where name = 'selfie'));
 end;
 $$;
-update public.sightings set created_at = now() - interval '8 days' where id = 'aaaaaaaa-0000-0000-0000-000000000005';
+update public.sightings set created_at = now() - make_interval(days => public.config_int('pin_fade_days') + 1) where id = 'aaaaaaaa-0000-0000-0000-000000000005';
 
 -- 1–3: uprawnienia
 select ok(
@@ -75,10 +75,10 @@ select is(
   'na mapie są tylko publiczne, nieukryte, zaakceptowane i świeże zgłoszenia'
 );
 select is(
-  (select row(round(lon::numeric, 4), round(lat::numeric, 4), rats, photo_path, nickname, is_mine)::text
+  (select row(round(lon::numeric, 2), round(lat::numeric, 2), rats, photo_path, nickname, is_mine)::text
      from public.sightings_in_view(16.8, 51.0, 17.2, 51.25) where id = 'aaaaaaaa-0000-0000-0000-000000000001'),
-  row(17.0320, 51.1100, 3, 'a1.jpg', 'Ala', true)::text,
-  'pinezka ma współrzędne, liczbę szczurów, zdjęcie, pseudonim i oznaczenie „moja”'
+  row(17.03, 51.11, 3, 'a1.jpg', 'Ala', true)::text,
+  'pinezka ma (rozmyte) współrzędne, liczbę szczurów, zdjęcie, pseudonim i oznaczenie „moja”'
 );
 select is(
   (select row(nickname, is_mine)::text from public.sightings_in_view(16.8, 51.0, 17.2, 51.25) where id = 'aaaaaaaa-0000-0000-0000-000000000002'),
