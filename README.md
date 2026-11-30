@@ -8,7 +8,7 @@
   <img src="docs/images/map.png" width="300" alt="Ratlas city map of Wrocław with rat pins fading over a week, a nest cluster and custom pin skins">
 </p>
 
-Ratlas is an installable PWA. People in Wrocław photograph rats they meet with the live camera. A multimodal model checks each photo on the server, and accepted sightings go onto a shared city map where pins fade over 7 days. Players collect points and an in-game currency (*raciki*), climb ranks and the monthly / all-time rankings, unlock public and secret achievements, and spend raciki in the *Rat Library* on knowledge cards, quizzes and pin skins.
+Ratlas is an installable PWA. People in Wrocław photograph rats they meet with the live camera. A multimodal model checks each photo on the server, and accepted sightings go onto a shared city map where pins fade over 60 days. Players collect points and an in-game currency (*raciki*), climb ranks and the monthly / all-time rankings, unlock public and secret achievements, and spend raciki in the *Rat Library* on knowledge cards, quizzes and pin skins.
 
 - **Live:** [ratlas.szczury.workers.dev](https://ratlas.szczury.workers.dev/), best opened on a phone (Cloudflare Workers for the static PWA, Supabase for everything else).
 - **Language:** the UI is in Polish. App strings live in an i18next resource file (`src/i18n/pl.json`), so it is ready for translation. The legal pages and product docs are Polish-only.
@@ -78,6 +78,7 @@ Some details:
 
 - **Faces never go public.** Selfies and photos showing another person's face are stored only in a private bucket. Storage RLS lets only the author (and admins) open them, and those sightings never show on the map. The map query also requires the photo to be in the public bucket.
 - **No hidden metadata.** The photo is re-drawn through a canvas before upload, which drops EXIF data (including the camera's own GPS tag). The location sent is the app's GPS fix, and it is checked for accuracy.
+- **Blurred pin locations.** Each sighting gets a random 50–100 m offset that is drawn once, on insert, and stored in `sightings.map_location`. The map RPC returns and filters only that point, so the true GPS fix never reaches other players. It cannot be recovered by averaging repeated requests or by shrinking the map viewport, and it is not derived from the sighting id (this repository is public). The true location is used only for server-side checks such as the city boundary and the cooldown.
 - **Rejected photos are deleted after 30 days.** The cleanup runs in `retry-pending` when the player opens the app.
 - **Real account deletion.** `delete-account` removes every photo from both buckets, sweeps the player's private folder for leftovers, then deletes the auth user. A database cascade removes the profile, sightings, ledger, reports, achievements and purchases. If photo removal fails, deletion stops so no photos are left behind.
 - **Minimal identity.** Other players only ever see a nickname, and it can be hidden on the map. Using photos to train a future model needs a separate opt-in. The spec requires that the AI provider must not train on uploaded photos.
