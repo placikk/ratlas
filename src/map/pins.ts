@@ -40,7 +40,7 @@ export interface PinCollection {
   features: PinFeature[]
 }
 
-export const DEFAULT_FADE_DAYS = 7
+export const DEFAULT_FADE_DAYS = 60
 export const MIN_PIN_OPACITY = 0.15
 
 const DAY_MS = 86_400_000

@@ -1,6 +1,6 @@
-// PRZED PUBLICZNYM STARTEM: wpisz prawdziwe dane administratora i adres kontaktowy (patrz docs/deploy.md).
+// Dane administratora i adres kontaktowy pokazywane w regulaminie i polityce prywatności.
 export const LEGAL = {
-  adminName: 'Twórca aplikacji Ratlas',
-  contactEmail: 'kontakt@example.com',
-  version: '2026-10-04',
+  adminName: 'Michał',
+  contactEmail: 'michalpla05@gmail.com',
+  version: '2026-12-01',
 }

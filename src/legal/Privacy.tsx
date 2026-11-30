@@ -27,7 +27,7 @@ export function Privacy() {
 
       <h3>3. Co jest publiczne</h3>
       <p>
-        Zaakceptowane zdjęcia szczurów są widoczne na mapie przez 7 dni wraz z miejscem i czasem zgłoszenia oraz Twoim
+        Zaakceptowane zdjęcia szczurów są widoczne na mapie przez 60 dni wraz z przybliżonym miejscem (przesuniętym o 50–100 m) i czasem zgłoszenia oraz Twoim
         pseudonimem (możesz go ukryć w ustawieniach). Selfie i zdjęcia z twarzami osób trzecich nie są publikowane.
         Pseudonim i wynik są widoczne w rankingu.
       </p>

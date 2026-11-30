@@ -65,7 +65,7 @@ W Supabase: Authentication → URL Configuration:
 
 ## 6. Przed udostępnieniem ludziom
 
-- [ ] Uzupełnij `src/legal/legalConfig.ts` (prawdziwy administrator i e-mail kontaktowy) i wdroż ponownie.
+- [x] Uzupełnij `src/legal/legalConfig.ts` (prawdziwy administrator i e-mail kontaktowy) i wdroż ponownie.
 - [ ] Poproś osobę znającą prawo (np. uczelnianą poradnię prawną) o przejrzenie regulaminu i polityki prywatności.
 
 ## 7. Test na telefonie
